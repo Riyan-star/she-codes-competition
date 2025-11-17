@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most Iconic Cartoon Character - Mickey Mouse</title>
+    <style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode header {
+    background: rgba(18, 18, 18, 0.95);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff6b6b;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+body.dark-mode .nav-links a {
+    color: #e0e0e0;
+}
+
+.nav-links a:hover {
+    color: #ff6b6b;
+}
+
+.dark-mode-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.dark-mode-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 120px 2rem 2rem;
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: #fff;
+    color: #ff6b6b;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+    animation: fadeInRight 1s ease-out 0.5s both;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Particles */
+#particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: float 6s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* Profile Section */
+.profile {
+    padding: 5rem 0;
+    background: white;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .profile {
+    background: #1e1e1e;
+}
+
+.profile-content {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.profile-text {
+    flex: 1;
+}
+
+.profile-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #ff6b6b;
+}
+
+.profile-text h3 {
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem;
+    color: #333;
+}
+
+body.dark-mode .profile-text h3 {
+    color: #e0e0e0;
+}
+
+.profile-text p, .profile-text ul {
+    margin-bottom: 1rem;
+}
+
+.profile-text ul {
+    padding-left: 1.5rem;
+}
+
+.profile-text li {
+    margin-bottom: 0.5rem;
+}
+
+.profile-image {
+    flex: 1;
+    text-align: center;
+}
+
+.profile-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.profile-image img:hover {
+    transform: scale(1.05);
+}
+
+/* Timeline Section */
+.timeline {
+    padding: 5rem 0;
+    background: #f8f9fa;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .timeline {
+    background: #0a0a0a;
+}
+
+.timeline h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #ff6b6b;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background: #ff6b6b;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    left: 50%;
+}
+
+.timeline-content {
+    position: relative;
+    width: 45%;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+body.dark-mode .timeline-content {
+    background: #2a2a2a;
+}
+
+.timeline-content.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+}
+
+.timeline-item:nth-child(even) .timeline-content::before {
+    right: -20px;
+    border-left-color: white;
+}
+
+body.dark-mode .timeline-item:nth-child(even) .timeline-content::before {
+    border-left-color: #2a2a2a;
+}
+
+.timeline-item:nth-child(odd) .timeline-content::before {
+    left: -20px;
+    border-right-color: white;
+}
+
+body.dark-mode .timeline-item:nth-child(odd) .timeline-content::before {
+    border-right-color: #2a2a2a;
+}
+
+.timeline-content h3 {
+    color: #ff6b6b;
+    margin-bottom: 0.5rem;
+}
+
+/* Fun Facts Section */
+.fun-facts {
+    padding: 5rem 0;
+    background: white;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .fun-facts {
+    background: #1e1e1e;
+}
+
+.fun-facts h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #ff6b6b;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.fact-item {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    transform-style: preserve-3d;
+}
+
+body.dark-mode .fact-item {
+    background: #2a2a2a;
+}
+
+.fact-item:hover {
+    transform: rotateY(5deg) rotateX(5deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.fact-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Gallery Section */
+.gallery {
+    padding: 5rem 0;
+    background: #f8f9fa;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode .gallery {
+    background: #0a0a0a;
+}
+
+.gallery h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #ff6b6b;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Voting Section */
+.voting {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+    text-align: center;
+    color: white;
+}
+
+.voting h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.voting p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.vote-counter {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 2rem 0;
+}
+
+.vote-btn {
+    padding: 1rem 3rem;
+    background: white;
+    color: #ff6b6b;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: pulse 2s infinite;
+}
+
+.vote-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.audio-btn {
+    padding: 0.75rem 2rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s;
+}
+
+.audio-btn:hover {
+    background: white;
+    color: #ff6b6b;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    padding: 3rem 0;
+    transition: background-color 0.3s;
+}
+
+body.dark-mode footer {
+    background: #000;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-section h3 {
+    margin-bottom: 1rem;
+    color: #ff6b6b;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: #ff6b6b;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 100px 1rem 2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .profile-content {
+        flex-direction: column;
+    }
+
+    .timeline-container::before {
+        left: 20px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content,
+    .timeline-item:nth-child(odd) .timeline-content {
+        left: 60px;
+        width: calc(100% - 80px);
+        text-align: left;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: -20px;
+        right: auto;
+        border: 10px solid transparent;
+        border-right-color: white;
+    }
+
+    body.dark-mode .timeline-item:nth-child(even) .timeline-content::before {
+        border-right-color: #2a2a2a;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::before {
+        display: none;
+    }
+
+    .facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SheCodes Challenge</div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#profile">Profile</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#facts">Fun Facts</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#vote">Vote</a>
+            </div>
+            <button id="dark-mode-toggle" class="dark-mode-btn">🌙</button>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Most Iconic Cartoon Character of All Time</h1>
+            <p>Celebrating the unforgettable character that shaped generations.</p>
+            <a href="#vote" class="cta-btn">Vote Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/download.jpeg" alt="Mickey Mouse">
+        </div>
+        <div id="particles"></div>
+    </section>
+
+    <section id="profile" class="profile">
+        <div class="container">
+            <h2>Mickey Mouse</h2>
+            <div class="profile-content">
+                <div class="profile-text">
+                    <h3>Biography</h3>
+                    <p>Mickey Mouse is a cartoon character created in 1928 by Walt Disney and Ub Iwerks. He is an anthropomorphic mouse who typically wears red shorts, large yellow shoes, and white gloves. Mickey has become one of the most recognizable cartoon characters in the world.</p>
+                    <h3>Why Iconic</h3>
+                    <p>Mickey Mouse revolutionized animation and became the face of The Walt Disney Company. His cheerful personality, adventures, and timeless appeal have made him a cultural icon for generations.</p>
+                    <h3>Achievements</h3>
+                    <ul>
+                        <li>First fully synchronized sound cartoon (Steamboat Willie, 1928)</li>
+                        <li>Star of over 130 films</li>
+                        <li>Symbol of Disney's global empire</li>
+                        <li>Recipient of a star on the Hollywood Walk of Fame</li>
+                    </ul>
+                </div>
+                <div class="profile-image">
+                    <img src="images/Mickey Mouse.jpeg" alt="Mickey Mouse Portrait">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="timeline">
+        <div class="container">
+            <h2>Timeline</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1928</h3>
+                        <p>Mickey Mouse debuts in "Steamboat Willie," the world's first fully synchronized sound cartoon, revolutionizing animation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1929</h3>
+                        <p>Mickey's first color appearance in "The Karnival Kid," marking a milestone in animated color technology.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1932</h3>
+                        <p>The Mickey Mouse Club radio show launches, becoming a beloved children's program.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1935</h3>
+                        <p>Mickey appears in Disney's first feature-length animated film, "Fantasia," conducting "The Sorcerer's Apprentice."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1955</h3>
+                        <p>The Mickey Mouse Club TV show premieres, introducing the Mouseketeers and becoming a cultural phenomenon.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1978</h3>
+                        <p>Mickey Mouse receives a star on the Hollywood Walk of Fame, honoring his iconic status.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>1983</h3>
+                        <p>Mickey's first 3D appearance in "Mickey's Christmas Carol," showcasing early computer animation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2013</h3>
+                        <p>New Mickey Mouse shorts series debuts on Disney Channel, bringing fresh adventures to modern audiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="facts" class="fun-facts">
+        <div class="container">
+            <h2>Fun Facts</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <div class="fact-icon">🐭</div>
+                    <p>Mickey's original name was Mortimer Mouse before being changed to Mickey.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-icon">🎤</div>
+                    <p>Mickey was the first cartoon character to speak in a feature film.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-icon">🌟</div>
+                    <p>Mickey has appeared in over 130 films and shorts.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-icon">🎨</div>
+                    <p>Mickey's design was inspired by Charlie Chaplin and Douglas Fairbanks.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-icon">🎪</div>
+                    <p>Mickey Mouse is the official mascot of The Walt Disney Company.</p>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-icon">🗣️</div>
+                    <p>Mickey has been voiced by only three people: Walt Disney, Jimmy MacDonald, and Wayne Allwine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/download (1).jpeg" alt="Mickey Mouse 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/download (2).jpeg" alt="Mickey Mouse 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/download (3).jpeg" alt="Mickey Mouse 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/download (4).jpeg" alt="Mickey Mouse 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/download (5).jpeg" alt="Mickey Mouse 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="images/download.jpeg" alt="Mickey Mouse 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vote" class="voting">
+        <div class="container">
+            <h2>Vote for Mickey Mouse</h2>
+            <p>Help Mickey Mouse win the Iconic Cartoon Character Challenge!</p>
+            <div class="vote-counter">
+                <span id="vote-count">0</span> Votes
+            </div>
+            <button id="vote-btn" class="vote-btn">Vote Now</button>
+            <button id="audio-btn" class="audio-btn">🔊 Play Mickey's Voice</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Credits</h3>
+                    <p>Designed and developed for SheCodes Challenge</p>
+                    <p>Created by: Riyan</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Dark Mode Toggle
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+const body = document.body;
+
+darkModeToggle.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    darkModeToggle.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+});
+
+// Voting Counter
+let voteCount = 0;
+const voteBtn = document.getElementById('vote-btn');
+const voteCountDisplay = document.getElementById('vote-count');
+
+voteBtn.addEventListener('click', () => {
+    voteCount++;
+    voteCountDisplay.textContent = voteCount;
+    voteBtn.style.animation = 'none';
+    setTimeout(() => {
+        voteBtn.style.animation = 'pulse 2s infinite';
+    }, 100);
+});
+
+// Audio Button
+const audioBtn = document.getElementById('audio-btn');
+let audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.wav'); // Placeholder audio
+
+audioBtn.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        audioBtn.textContent = '🔇 Stop Mickey\'s Voice';
+    } else {
+        audio.pause();
+        audio.currentTime = 0;
+        audioBtn.textContent = '🔊 Play Mickey\'s Voice';
+    }
+});
+
+// Particles Animation
+function createParticle() {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.width = Math.random() * 20 + 10 + 'px';
+    particle.style.height = particle.style.width;
+    particle.style.animationDuration = Math.random() * 3 + 3 + 's';
+    particle.style.animationDelay = Math.random() * 2 + 's';
+    document.getElementById('particles').appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 6000);
+}
+
+setInterval(createParticle, 300);
+
+// Animation on Scroll (AOS)
+function animateOnScroll() {
+    const elements = document.querySelectorAll('.timeline-content');
+    const scrollTop = window.pageYOffset;
+
+    elements.forEach((element, index) => {
+        const elementTop = element.offsetTop;
+        const elementHeight = element.offsetHeight;
+        const windowHeight = window.innerHeight;
+
+        if (scrollTop > elementTop - windowHeight + elementHeight / 2) {
+            element.classList.add('animate');
+        }
+    });
+}
+
+window.addEventListener('scroll', animateOnScroll);
+animateOnScroll(); // Initial check
+
+// 3D Hover Effect for Fun Facts
+const factItems = document.querySelectorAll('.fact-item');
+
+factItems.forEach(item => {
+    item.addEventListener('mousemove', (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+
+        item.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    item.addEventListener('mouseleave', () => {
+        item.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+});
+
+// Smooth Scroll for Navigation Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+    </script>
+</body>
+</html>
